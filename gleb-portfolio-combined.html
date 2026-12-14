@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F3F2EE">
+  <meta name="description" content="Глеб Маслов — разработка десктопных и кроссплатформенных приложений, Telegram-ботов, Mini Apps и веб-сервисов.">
+  <title>Глеб Маслов — разработка приложений и веб-систем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#F3F2EE; --paper:#EAE8E1; --ink:#121512; --muted:#555952;
+      --orange:#FF4D00; --lime:#B8F200; --green:#255F38; --line:#171A16;
+      --mono:'JetBrains Mono',monospace; --sans:'Space Grotesk',sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:78px}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+      background-image:linear-gradient(to right,rgba(18,21,18,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(18,21,18,.045) 1px,transparent 1px);
+      background-size:32px 32px;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(243,242,238,.96);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line)}
+    .top-inner{min-height:60px;display:flex;align-items:stretch;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;padding-right:24px;border-right:1.5px solid var(--line);font:700 .88rem var(--mono);letter-spacing:.04em}
+    .brand-mark{width:11px;height:11px;background:var(--orange);border:1px solid var(--line)}
+    nav{display:flex;align-items:center;gap:26px;font: .8rem var(--mono)}
+    nav a{padding:8px 0} nav a:hover{color:var(--orange)}
+    .top-cta{display:flex;align-items:center;padding:0 22px;background:var(--ink);color:var(--lime);font:700 .8rem var(--mono);text-transform:uppercase}
+    .top-cta:hover{background:var(--orange);color:white}
+    .hero{padding:68px 0 58px;border-bottom:1.5px solid var(--line)}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;font: .72rem var(--mono);text-transform:uppercase}
+    .meta span{padding:5px 10px;border:1px solid var(--line);background:var(--paper)}
+    .meta .available:before{content:"";display:inline-block;width:7px;height:7px;background:var(--lime);border:1px solid var(--line);margin:0 8px 0 0}
+    h1{max-width:980px;font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin-bottom:30px}
+    .highlight{display:inline-block;background:var(--orange);color:white;padding:0 10px;border:1.5px solid var(--line);transform:rotate(-1deg)}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:38px;align-items:end}
+    .lead{max-width:650px;font-size:1.12rem;line-height:1.65}
+    .lead strong{font-weight:700}
+    .hero-actions{display:grid;gap:12px}
+    .btn{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 20px;border:1.5px solid var(--line);font:700 .78rem var(--mono);text-transform:uppercase;transition:.15s;cursor:pointer}
+    .btn-primary{background:var(--lime);box-shadow:4px 4px 0 var(--ink)}
+    .btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+    .btn-dark{background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--orange)}
+    .btn-dark:hover{background:var(--orange);color:white;transform:translate(-2px,-2px)}
+    .section{padding:66px 0;border-bottom:1.5px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+    .eyebrow{display:block;color:var(--green);font:700 .76rem var(--mono);margin-bottom:7px}
+    h2{font-size:clamp(1.9rem,3.5vw,2.7rem);line-height:1.1;letter-spacing:-.04em}
+    .note{font:.75rem var(--mono);color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .about-copy,.panel{border:1.5px solid var(--line);background:var(--paper);padding:28px}
+    .about-copy p{font-size:1.03rem;line-height:1.75;max-width:690px}
+    .about-copy p+p{margin-top:14px}
+    .panel-title{font:700 .76rem var(--mono);color:var(--green);text-transform:uppercase;margin-bottom:16px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:6px 10px;background:var(--bg);border:1px solid var(--line);font:.72rem var(--mono)}
+    .principles{list-style:none;display:grid;gap:12px}
+    .principles li{display:flex;gap:10px;color:var(--muted);font-size:.92rem}
+    .principles b{color:var(--green);font-family:var(--mono)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--line);border-left:1.5px solid var(--line)}
+    .service{min-height:275px;padding:25px 23px;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);transition:background .15s}
+    .service:hover{background:var(--paper)}
+    .service-meta{display:flex;justify-content:space-between;color:var(--muted);font:.68rem var(--mono);margin-bottom:20px}
+    .service h3{font-size:1.28rem;line-height:1.2;margin-bottom:12px}
+    .service p{color:var(--muted);font-size:.9rem;line-height:1.6}
+    .service-bottom{margin-top:22px;padding-top:13px;border-top:1px dashed rgba(18,21,18,.3);font:700 .76rem var(--mono);color:var(--green)}
+    .service:hover .service-bottom{color:var(--orange)}
+    .projects{display:grid;gap:22px}
+    .project{display:grid;grid-template-columns:1.5fr .8fr;gap:26px;align-items:center;padding:28px;background:var(--bg);border:1.5px solid var(--line);box-shadow:5px 5px 0 var(--ink)}
+    .project-kicker{font:700 .72rem var(--mono);color:var(--green);margin-bottom:9px}
+    .project h3{font-size:1.65rem;letter-spacing:-.03em;margin-bottom:9px}
+    .project p{color:var(--muted);font-size:.94rem;line-height:1.65;max-width:650px}
+    .project-links{border-left:1.5px solid var(--line);padding-left:24px;display:grid;gap:10px}
+    .project-link{font:700 .76rem var(--mono);padding:10px 0;border-bottom:1px dashed rgba(18,21,18,.25)}
+    .project-link:hover{color:var(--orange)}
+    .tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
+    .tag{font:.68rem var(--mono);padding:4px 8px;border:1px solid var(--line);background:var(--paper)}
+    .channel{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .channel-card{padding:30px;border:1.5px solid var(--line);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:220px}
+    .channel-card.dark{background:var(--ink);color:var(--bg)}
+    .channel-card h3{font-size:1.45rem;margin-bottom:8px}
+    .channel-card p{color:var(--muted);font-size:.92rem;line-height:1.65}
+    .channel-card.dark p{color:#B8BDB6}
+    .handle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px dashed rgba(243,242,238,.45);font:.8rem var(--mono);color:var(--bg);background:transparent;cursor:pointer}
+    .handle:hover{border-color:var(--lime);color:var(--lime)}
+    .contact-layout{display:grid;grid-template-columns:1fr .8fr;gap:24px}
+    .terminal{background:#171A16;color:#F3F2EE;border:1.5px solid var(--line);box-shadow:5px 5px 0 var(--orange);overflow:hidden}
+    .terminal-head{padding:10px 15px;border-bottom:1px solid #3B403A;display:flex;justify-content:space-between;color:#B8BDB6;font:.7rem var(--mono)}
+    .terminal-body{padding:24px}
+    .prompt{font:.76rem var(--mono);color:var(--lime);margin-bottom:18px}
+    .field{display:grid;gap:7px;margin-bottom:15px}
+    .field label{font:.7rem var(--mono);color:#B8BDB6}
+    .field input,.field textarea{width:100%;border:1px solid #50564E;background:#0F120F;color:white;padding:11px 12px;outline:none;font:.88rem var(--sans)}
+    .field input:focus,.field textarea:focus{border-color:var(--lime)}
+    .field textarea{min-height:105px;resize:vertical}
+    .terminal .btn{width:100%;border-color:var(--lime);background:var(--lime);color:var(--ink);justify-content:center;margin-top:5px}
+    .terminal .btn:hover{background:var(--orange);border-color:var(--orange);color:white}
+    .contact-side{display:grid;gap:14px}
+    .contact-info{padding:22px;border:1.5px solid var(--line);background:var(--paper)}
+    .contact-info h3{font-size:1.15rem;margin-bottom:8px}
+    .contact-info p{font-size:.88rem;color:var(--muted);margin-bottom:15px}
+    .text-link{font:700 .75rem var(--mono);color:var(--green);text-decoration:underline;text-underline-offset:4px}
+    .text-link:hover{color:var(--orange)}
+    footer{padding:28px 0;font:.7rem var(--mono);color:var(--muted)}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:18px}
+    .footer-links a{text-decoration:underline;text-underline-offset:3px}
+    .footer-links a:hover{color:var(--orange)}
+    @media(max-width:850px){nav{display:none}.hero-grid,.about-grid,.services,.project,.channel,.contact-layout{grid-template-columns:1fr}.project-links{border-left:0;border-top:1.5px solid var(--line);padding:16px 0 0}.service{min-height:230px}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}.top-cta{padding:0 12px;font-size:.68rem}.brand{font-size:.75rem;padding-right:12px}.hero{padding:48px 0}.section{padding:48px 0}.about-copy,.panel,.project,.channel-card{padding:21px}.hero-grid{gap:25px}.lead{font-size:1rem}h1{font-size:2.55rem}.footer-inner{display:grid}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap top-inner">
+    <a class="brand" href="#"><span class="brand-mark"></span><span>GLEB // DEV_LOG</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="#about">[01] Обо мне</a><a href="#services">[02] Услуги</a><a href="#projects">[03] Проекты</a><a href="#contact">[04] Контакты</a>
+    </nav>
+    <a class="top-cta js-tg-dm" data-topic="Обсудить проект" href="#">Написать в TG →</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="meta"><span class="available">Открыт к новым задачам</span><span> C# / MAUI · Flutter · Web · Supabase · Docker</span></div>
+      <h1>Собираю <span class="highlight">приложения</span>, ботов, Mini Apps и веб-сервисы под ключ.</h1>
+      <div class="hero-grid">
+        <p class="lead">Делаю практичные цифровые решения: от <strong>десктопных систем и кроссплатформенных приложений</strong> до Telegram Mini Apps, автоматизации и интеграций с базами данных.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary js-tg-dm" data-topic="Привет! Хочу обсудить проект" href="#"><span>Написать в Telegram</span><span>↗</span></a>
+          <a class="btn btn-dark js-tg-channel" href="#" target="_blank" rel="noopener"><span>Открыть Telegram-канал</span><span>#TG</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">[01 / ПРОФИЛЬ]</span><h2>Обо мне и подходе</h2></div><span class="note">profile // gleb-maslov</span></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Меня зовут <strong>Глеб Маслов</strong>. Разрабатываю приложения и сервисы, которые решают конкретные задачи — от внутренних инструментов и систем учёта до пользовательских веб-продуктов.</p>
+          <p>Разбираюсь в задаче, предлагаю понятное техническое решение и довожу его до рабочего состояния: с базой данных, интеграциями, упаковкой и запуском.</p>
+        </div>
+        <div style="display:grid;gap:16px">
+          <div class="panel"><div class="panel-title">// Рабочий стек</div><div class="chips">
+            <span class="chip">C# / .NET MAUI</span><span class="chip">Flutter</span><span class="chip">HTML / CSS / JS</span><span class="chip">Telegram Bot / Mini Apps</span><span class="chip">Supabase</span><span class="chip">Docker</span>
+          </div></div>
+          <div class="panel"><div class="panel-title">// Подход к работе</div><ul class="principles">
+            <li><b>✓</b><span>Понятная архитектура без лишнего усложнения.</span></li>
+            <li><b>✓</b><span>Связь на этапах разработки и демонстрация рабочего результата.</span></li>
+            <li><b>✓</b><span>Помощь с упаковкой, запуском и деплоем проекта.</span></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">[02 / НАПРАВЛЕНИЯ]</span><h2>Что я разрабатываю</h2></div><span class="note">Выбери направление — обсудим задачу</span></div>
+      <div class="services">
+        <a class="service js-tg-dm" data-topic="Разработка десктопного или кроссплатформенного приложения" href="#">
+          <div><div class="service-meta"><span>MOD_01</span><span>DESKTOP & MOBILE</span></div><h3>Десктоп и кроссплатформа</h3><p>Десктопные системы и приложения под задачи учёта, работы с данными и ежедневных пользовательских сценариев.</p><div class="tag-row"><span class="tag">C# / MAUI</span><span class="tag">Flutter</span><span class="tag">Docker</span></div></div><div class="service-bottom">Обсудить задачу →</div>
+        </a>
+        <a class="service js-tg-dm" data-topic="Telegram-бот, Mini App или сайт" href="#">
+          <div><div class="service-meta"><span>MOD_02</span><span>TELEGRAM & WEB</span></div><h3>Telegram-боты, Mini Apps и сайты</h3><p>Витрины и каталоги внутри Telegram, веб-сервисы, админ-панели и быстрые MVP для запуска проектов.</p><div class="tag-row"><span class="tag">HTML / JS</span><span class="tag">Mini Apps</span><span class="tag">Supabase</span></div></div><div class="service-bottom">Обсудить задачу →</div>
+        </a>
+        <a class="service js-tg-dm" data-topic="Парсер, скрипт или интеграция API" href="#">
+          <div><div class="service-meta"><span>MOD_03</span><span>AUTOMATION</span></div><h3>Парсеры, скрипты и API</h3><p>Автоматизация рутинных процессов, сбор и обработка данных, интеграция сервисов и контейнеризация.</p><div class="tag-row"><span class="tag">Parsers</span><span class="tag">API</span><span class="tag">Docker</span></div></div><div class="service-bottom">Обсудить задачу →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">[03 / ПРАКТИКА]</span><h2>Реальные проекты</h2></div><a class="note" href="https://github.com/Yukimura1000-7" target="_blank" rel="noopener">GitHub / Yukimura1000-7 ↗</a></div>
+      <div class="projects">
+        <article class="project">
+          <div><div class="project-kicker">PROJECT // 01 — DESKTOP CRM</div><h3>Nekrasovsky</h3><p>Десктопная CRM-система для структурированной работы с клиентской базой и операционными задачами.</p><div class="tag-row"><span class="tag">C#</span><span class="tag">.NET MAUI</span><span class="tag">Docker</span><span class="tag">Desktop CRM</span></div></div>
+          <div class="project-links"><a class="project-link" href="https://github.com/Yukimura1000-7/MyNekrasovsky" target="_blank" rel="noopener">Открыть репозиторий GitHub ↗</a><a class="project-link js-tg-dm" data-topic="Хочу обсудить проект Nekrasovsky" href="#">Обсудить похожий проект →</a></div>
+        </article>
+        <article class="project">
+          <div><div class="project-kicker">PROJECT // 02 — SMART WARDROBE</div><h3>atelier</h3><p>Умный гардероб, который помогает подбирать образы на каждый день с учётом вещей пользователя.</p><div class="tag-row"><span class="tag">Flutter</span><span class="tag">Smart Wardrobe</span><span class="tag">Daily Outfits</span></div></div>
+          <div class="project-links"><a class="project-link" href="https://github.com/Yukimura1000-7/Digital-Wardrobe-" target="_blank" rel="noopener">Открыть репозиторий GitHub ↗</a><a class="project-link js-tg-dm" data-topic="Хочу обсудить проект в стиле atelier" href="#">Обсудить похожий проект →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">[04 / ТОЧКА ВХОДА]</span><h2>Обсудим вашу задачу?</h2></div><span class="note">contact // send_inquiry.sh</span></div>
+      <div class="contact-layout">
+        <div class="terminal">
+          <div class="terminal-head"><span>zsh — send_inquiry.sh</span><span>interactive</span></div>
+          <div class="terminal-body">
+            <div class="prompt">➜ ~ ./send_inquiry.sh</div>
+            <form id="inquiryForm">
+              <div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" required></div>
+              <div class="field"><label for="contactWay">Контакт для ответа</label><input id="contactWay" name="contact" placeholder="@username, телефон или почта" required></div>
+              <div class="field"><label for="task">Задача или описание проекта</label><textarea id="task" name="task" placeholder="Кратко опишите, что нужно разработать..." required></textarea></div>
+              <button class="btn" type="submit">▶ Сформировать заявку в Telegram</button>
+            </form>
+          </div>
+        </div>
+        <div class="contact-side">
+          <div class="contact-info"><h3>Написать напрямую</h3><p>Можно сразу открыть личные сообщения и рассказать о задаче. Отвечаю быстрее всего в Telegram.</p><a class="text-link js-tg-dm" data-topic="Привет! Хочу обсудить проект" href="#">Открыть личку Telegram ↗</a><button class="handle" id="copyHandle" type="button" style="width:100%;margin-top:16px;color:var(--ink);border-color:rgba(18,21,18,.4)"><span id="handleText">@glebfromastraa</span><span id="copyStatus">[скопировать ник]</span></button></div>
+          <div class="channel-card dark"><div><h3>Telegram-канал о разработке</h3><p>Делюсь ходом работы над проектами, разборами решений, полезными инструментами и заметками из практики разработки и запуска сервисов.</p></div><a class="btn btn-primary js-tg-channel" href="#" target="_blank" rel="noopener"><span>Перейти в канал</span><span>↗</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> GLEB // Сделано руками, без шаблонов</span><div class="footer-links"><a class="js-tg-channel" href="#" target="_blank" rel="noopener">Telegram</a><a href="https://github.com/Yukimura1000-7" target="_blank" rel="noopener">GitHub</a></div></div></footer>
+
+<script>
+  const CONFIG = {
+    telegramUsername: 'glebfromastraa',
+    telegramChannelUrl: 'https://t.me/razpredgleba'
+  };
+
+  document.querySelectorAll('.js-tg-dm').forEach((el) => {
+    const topic = el.dataset.topic || 'Обсудить проект';
+    const message = `Привет! Пишу с сайта-портфолио. Тема: ${topic}.`;
+    el.href = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(message)}`;
+    el.target = '_blank';
+    el.rel = 'noopener noreferrer';
+  });
+
+  document.querySelectorAll('.js-tg-channel').forEach((el) => {
+    el.href = CONFIG.telegramChannelUrl;
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const copyButton = document.getElementById('copyHandle');
+  copyButton.addEventListener('click', async () => {
+    const status = document.getElementById('copyStatus');
+    try {
+      await navigator.clipboard.writeText(`@${CONFIG.telegramUsername}`);
+      status.textContent = '[скопировано ✓]';
+    } catch {
+      status.textContent = 'Скопируйте: @' + CONFIG.telegramUsername;
+    }
+  });
+
+  document.getElementById('inquiryForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const message = [
+      'Здравствуйте! Заявка с сайта-портфолио.',
+      `Имя: ${data.get('name')}`,
+      `Контакт: ${data.get('contact')}`,
+      `Задача: ${data.get('task')}`
+    ].join('\n');
+    window.open(`https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
